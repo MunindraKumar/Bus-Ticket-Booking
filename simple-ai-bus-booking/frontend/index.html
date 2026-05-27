@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bus Ticket Booking</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <div>
+                <h1>Bus Ticket Booking</h1>
+                <p class="subtitle">Search buses, choose seats, book tickets and chat with the assistant.</p>
+            </div>
+            <button id="logoutButton" class="button secondary hidden">Logout</button>
+        </header>
+
+        <main>
+            <section id="authSection" class="card">
+                <div class="tabs">
+                    <button id="loginTab" class="tab active">Login</button>
+                    <button id="registerTab" class="tab">Register</button>
+                </div>
+
+                <form id="loginForm" class="form-grid">
+                    <label>
+                        Email
+                        <input type="email" id="loginEmail" placeholder="you@example.com" required />
+                    </label>
+                    <label>
+                        Password
+                        <input type="password" id="loginPassword" placeholder="Password" required />
+                    </label>
+                    <button type="submit" class="button">Login</button>
+                </form>
+
+                <form id="registerForm" class="form-grid hidden">
+                    <label>
+                        First Name
+                        <input type="text" id="registerFirstName" placeholder="First name" required />
+                    </label>
+                    <label>
+                        Last Name
+                        <input type="text" id="registerLastName" placeholder="Last name" required />
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" id="registerEmail" placeholder="you@example.com" required />
+                    </label>
+                    <label>
+                        Phone
+                        <input type="text" id="registerPhone" placeholder="Phone number" required />
+                    </label>
+                    <label>
+                        Password
+                        <input type="password" id="registerPassword" placeholder="Password" required />
+                    </label>
+                    <button type="submit" class="button">Create account</button>
+                </form>
+            </section>
+
+            <section id="dashboardSection" class="hidden">
+                <div class="dashboard-grid">
+                    <div class="card"> 
+                        <h2>Search buses</h2>
+                        <form id="searchForm" class="form-grid">
+                            <label>
+                                From
+                                <input type="text" id="sourceInput" placeholder="Source city" required />
+                            </label>
+                            <label>
+                                To
+                                <input type="text" id="destinationInput" placeholder="Destination city" required />
+                            </label>
+                            <label>
+                                Date
+                                <input type="date" id="dateInput" required />
+                            </label>
+                            <button type="submit" class="button">Search Bus</button>
+                        </form>
+                    </div>
+
+                    <div class="card chat-card">
+                        <h2>AI travel assistant</h2>
+                        <div id="chatWindow" class="chat-window"></div>
+                        <form id="chatForm" class="chat-form">
+                            <input type="text" id="chatInput" placeholder="Ask about booking or routes..." autocomplete="off" />
+                            <button type="submit" class="button small">Ask</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card" id="resultsSection">
+                    <h2>Bus results</h2>
+                    <div id="resultsList" class="results-list"></div>
+                </div>
+
+                <div class="card hidden" id="seatSelectionSection">
+                    <h2>Select seats</h2>
+                    <div id="seatMap" class="seat-map"></div>
+                    <div class="booking-summary">
+                        <p><strong>Bus:</strong> <span id="selectedBusLabel"></span></p>
+                        <p><strong>Selected seats:</strong> <span id="selectedSeatsLabel">None</span></p>
+                        <p><strong>Total:</strong> ₹<span id="selectedTotalLabel">0</span></p>
+                        <button id="confirmBookingButton" class="button">Book now</button>
+                        <button id="cancelSeatSelectionButton" class="button secondary">Cancel</button>
+                    </div>
+                </div>
+
+                <div class="card hidden" id="paymentSection">
+                    <h2>Payment</h2>
+                    <div class="payment-box">
+                        <p><strong>Bus:</strong> <span id="payBusLabel"></span></p>
+                        <p><strong>Seats:</strong> <span id="paySeatsLabel"></span></p>
+                        <p><strong>Amount:</strong> ₹<span id="payAmountLabel"></span></p>
+                        <button id="payButton" class="button">Pay now</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>Booking history</h2>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="script.js"></script>
+</body>
+</html>

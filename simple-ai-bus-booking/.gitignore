@@ -1,0 +1,12 @@
+# Python environment
+backend/venv/
+
+# Database file
+backend/database.db
+
+# IDE files
+*.pyc
+__pycache__/
+.idea/
+.vscode/
+.DS_Store

@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --radius: 12px;
+}
+
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial}
+
+.container{max-width:1200px}
+
+.card{@apply bg-white dark:bg-gray-800 rounded-xl shadow-md p-6}
+
+.btn-gradient{background:linear-gradient(90deg,#3b82f6,#06b6d4);color:white}
+

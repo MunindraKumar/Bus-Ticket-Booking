@@ -1,0 +1,40 @@
+version: '3.9'
+
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../docker/Dockerfile
+    container_name: bus-ticket-backend
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env
+    ports:
+      - '5000:5000'
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:6.0
+    container_name: bus-ticket-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+  nginx:
+    build:
+      context: ../frontend
+      dockerfile: ../frontend/Dockerfile
+    container_name: bus-ticket-nginx
+    restart: unless-stopped
+    ports:
+      - '80:80'
+    volumes:
+      - ../frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
